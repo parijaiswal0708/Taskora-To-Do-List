@@ -1,0 +1,314 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taskora | Productivity Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+        <div class="brand">
+            <div class="brand-icon">✓</div>
+            <span>Taskora</span>
+        </div>
+
+        <p class="sidebar-label">MENU</p>
+
+        <nav class="nav-menu">
+            <button class="nav-item active" data-filter="all">
+                <span>▦</span> All Tasks
+            </button>
+            <button class="nav-item" data-filter="today">
+                <span>◷</span> Today
+            </button>
+            <button class="nav-item" data-filter="upcoming">
+                <span>▣</span> Upcoming
+            </button>
+            <button class="nav-item" data-filter="completed">
+                <span>✓</span> Completed
+            </button>
+            <button class="nav-item" data-filter="pending">
+                <span>◉</span> Pending
+            </button>
+            <button class="nav-item" data-filter="important">
+                <span>★</span> Important
+            </button>
+        </nav>
+
+        <p class="sidebar-label">CATEGORIES</p>
+
+        <nav class="nav-menu">
+            <button class="nav-item category-item active" data-category="all">
+                <span class="dot purple"></span> All Categories
+            </button>
+            <button class="nav-item category-item" data-category="Work">
+                <span class="dot blue"></span> Work
+            </button>
+            <button class="nav-item category-item" data-category="Personal">
+                <span class="dot pink"></span> Personal
+            </button>
+            <button class="nav-item category-item" data-category="Study">
+                <span class="dot yellow"></span> Study
+            </button>
+            <button class="nav-item category-item" data-category="Other">
+                <span class="dot green"></span> Other
+            </button>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-tip">
+                <div class="tip-icon">✦</div>
+                <h4>Stay productive!</h4>
+                <p>Small steps every day lead to big results.</p>
+            </div>
+
+            <button class="theme-toggle" id="themeToggle">
+                <span id="themeIcon">☾</span>
+                <span id="themeText">Dark Mode</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="mobile-menu" id="mobileMenu">☰</button>
+                <div>
+                    <p class="welcome-text">YOUR PRODUCTIVITY SPACE</p>
+                    <h1>My Dashboard <span class="wave">✦</span></h1>
+                </div>
+            </div>
+
+            <div class="topbar-actions">
+                <div class="date-display" id="currentDate"></div>
+                <button class="add-task-btn" id="addTaskBtn">
+                    ＋ Add New Task
+                </button>
+            </div>
+        </header>
+
+        <!-- STATISTICS -->
+        <section class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon lavender">▦</div>
+                <h2 id="totalTasks">0</h2>
+                <p>Total Tasks</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon green-bg">✓</div>
+                <h2 id="completedTasks">0</h2>
+                <p>Completed Tasks</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon orange-bg">◷</div>
+                <h2 id="pendingTasks">0</h2>
+                <p>Pending Tasks</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon pink-bg">★</div>
+                <h2 id="importantTasks">0</h2>
+                <p>Important Tasks</p>
+            </div>
+        </section>
+
+        <!-- DASHBOARD GRID -->
+        <section class="content-grid">
+
+            <div class="left-panel">
+                <div class="panel task-panel">
+
+                    <div class="panel-heading task-heading">
+                        <div>
+                            <p class="section-eyebrow">YOUR WORKSPACE</p>
+                            <h2 id="taskHeading">All Tasks</h2>
+                            <p class="task-subtitle">Manage your day, one task at a time.</p>
+                        </div>
+
+                        <div class="task-heading-actions">
+                            <span class="task-count" id="taskCount">0 tasks</span>
+                            <button class="clear-completed-btn" id="clearCompletedBtn">
+                                Clear Completed
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="task-toolbar">
+                        <div class="search-box">
+                            <span>⌕</span>
+                            <input type="search" id="searchInput" placeholder="Search your tasks...">
+                        </div>
+
+                        <select id="sortSelect" class="sort-select">
+                            <option value="newest">Newest First</option>
+                            <option value="oldest">Oldest First</option>
+                            <option value="date">Due Date</option>
+                            <option value="priority">Priority</option>
+                        </select>
+                    </div>
+
+                    <div class="quick-filters">
+                        <button class="quick-filter active" data-quick-filter="all">All</button>
+                        <button class="quick-filter" data-quick-filter="pending">Pending</button>
+                        <button class="quick-filter" data-quick-filter="completed">Completed</button>
+                        <button class="quick-filter" data-quick-filter="overdue">Overdue</button>
+                    </div>
+
+                    <div class="task-list" id="taskList"></div>
+
+                    <div class="empty-state" id="emptyState">
+                        <div class="empty-icon">✦</div>
+                        <h3>No tasks found!</h3>
+                        <p>Try another filter or add a new task.</p>
+                        <button class="add-task-btn" id="emptyAddBtn">
+                            ＋ Add Your First Task
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- RIGHT PANEL -->
+            <div class="right-panel">
+
+                <div class="panel progress-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <p class="section-eyebrow">DAILY OVERVIEW</p>
+                            <h2>Daily Progress</h2>
+                        </div>
+                        <span class="progress-icon">✧</span>
+                    </div>
+
+                    <div class="progress-circle" id="progressCircle">
+                        <div class="progress-inner">
+                            <h2 id="progressPercent">0%</h2>
+                            <p>Completed</p>
+                        </div>
+                    </div>
+
+                    <div class="progress-details">
+                        <div><span class="legend-dot completed-dot"></span> Completed <strong id="todayCompleted">0</strong></div>
+                        <div><span class="legend-dot pending-dot"></span> Remaining <strong id="todayRemaining">0</strong></div>
+                    </div>
+                </div>
+
+                <div class="panel upcoming-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <p class="section-eyebrow">DON'T MISS OUT</p>
+                            <h2>Upcoming Deadlines</h2>
+                        </div>
+                        <span class="calendar-icon">▣</span>
+                    </div>
+
+                    <div id="upcomingList" class="upcoming-list"></div>
+                </div>
+
+                <div class="quote-card">
+                    <div class="quote-mark">“</div>
+                    <p id="dailyQuote">The secret of getting ahead is getting started.</p>
+                    <span>— Daily Motivation</span>
+                </div>
+
+            </div>
+        </section>
+
+        <footer class="footer">
+            Made with <span>♥</span> for a more productive you.
+        </footer>
+
+    </main>
+</div>
+
+<!-- ADD / EDIT TASK MODAL -->
+<div class="modal-overlay" id="taskModal">
+    <div class="modal">
+
+        <div class="modal-heading">
+            <div>
+                <p class="section-eyebrow">PLAN YOUR DAY</p>
+                <h2 id="modalTitle">Create New Task</h2>
+            </div>
+            <button class="close-modal" id="closeModal">×</button>
+        </div>
+
+        <form id="taskForm">
+
+            <input type="hidden" id="taskId">
+
+            <label for="taskTitle">Task Title *</label>
+            <input type="text" id="taskTitle" placeholder="What do you need to do?" maxlength="100" required>
+
+            <label for="taskDescription">Description</label>
+            <textarea id="taskDescription" placeholder="Add some details..." rows="3" maxlength="500"></textarea>
+
+            <div class="form-row">
+                <div>
+                    <label for="taskCategory">Category</label>
+                    <select id="taskCategory">
+                        <option value="Work">Work</option>
+                        <option value="Personal">Personal</option>
+                        <option value="Study">Study</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="taskDate">Due Date *</label>
+                    <input type="date" id="taskDate" required>
+                </div>
+            </div>
+
+            <label>Priority</label>
+
+            <div class="priority-options">
+                <label class="priority-option">
+                    <input type="radio" name="priority" value="Low">
+                    <span class="priority-label low">● Low</span>
+                </label>
+
+                <label class="priority-option">
+                    <input type="radio" name="priority" value="Medium" checked>
+                    <span class="priority-label medium">● Medium</span>
+                </label>
+
+                <label class="priority-option">
+                    <input type="radio" name="priority" value="High">
+                    <span class="priority-label high">● High</span>
+                </label>
+            </div>
+
+            <label class="important-check">
+                <input type="checkbox" id="taskImportant">
+                <span>★ Mark as important</span>
+            </label>
+
+            <div class="modal-actions">
+                <button type="button" class="cancel-btn" id="cancelModal">Cancel</button>
+                <button type="submit" class="save-btn" id="saveTaskBtn">Save Task</button>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
